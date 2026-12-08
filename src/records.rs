@@ -901,7 +901,7 @@ impl Record {
         // capacity.
         ensure!(
             num_headers <= buf.remaining() / 2,
-            "Record header count ({num_headers}) exceeds what the remaining record size ({}) can hold",
+            "Record header count ({num_headers}) exceeds the maximum possible number of headers in the remaining {} bytes",
             buf.remaining()
         );
 
