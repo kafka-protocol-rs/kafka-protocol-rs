@@ -9,7 +9,7 @@ edition = "2021"
 [dependencies]
 failure = "0.1.8"
 Inflector = { version = "0.11.4", default-features = false }
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 serde_plain = "1.0.2"
 parse-display = "0.11.0"

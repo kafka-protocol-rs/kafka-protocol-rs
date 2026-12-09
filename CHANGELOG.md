@@ -13,7 +13,7 @@
 ### Dependency updates
 
 * Update `Cargo.toml` dependency versions: `bytes` 1.12.2, `uuid` 1.29.3, `indexmap` 2.14.2, `snap` 1.1.2, `flate2` 1.1.11, `zstd` 0.14, `lz4` 1.28.1, and `anyhow` 1.0.105
-* Update `protocol_codegen/Cargo.toml` dependency versions: `failure` 0.1.8, `serde` 1.0.229, `serde_json` 1.0.157, `serde_plain` 1.0.2, and `json_comments` 0.2.2
+* Update `protocol_codegen/Cargo.toml` dependency versions: `failure` 0.1.8, `serde` 1.0.230, `serde_json` 1.0.157, `serde_plain` 1.0.2, and `json_comments` 0.2.2
 * Refresh `Cargo.lock` with the latest compatible dependency versions, including `zstd` 0.14.5, `zstd-safe` 8.4.0, and `zstd-sys` 2.2.0 (Zstandard 1.6.0)
 
 * Replace the direct `crc` and `crc32c` dependencies with `crc-fast` 1.10.0
