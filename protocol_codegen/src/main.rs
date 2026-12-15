@@ -31,9 +31,9 @@ fn main() -> Result<(), Error> {
     };
 
     // Checkout the release commit
-    // https://github.com/apache/kafka/releases/tag/4.1.0
+    // https://github.com/apache/kafka/releases/tag/4.4.0
     // checking out a tag with git2 is annoying -- we pin to the tag's commit sha instead
-    let release_commit = "13f70256db3c994c590e5d262a7cc50b9e973204";
+    let release_commit = "1156b2752aaa28eafc0b4c4d387e63356793268d";
     println!("Checking out release {}", release_commit);
     let oid = Oid::from_str(release_commit).unwrap();
     let commit = repo
