@@ -1,29 +1,22 @@
 # Changelog
 
-## Unreleased
+## 0.19.0
 
 ### Breaking changes ⚠️
 
-* Remove the public `records::IEEE` CRC helper
-* Update protocol messages to Kafka 4.4.0
+* Remove the public `records::IEEE` CRC helper (#155)
+* Update protocol messages to Kafka 4.4.0 (#243)
   * New `ApiKey` variants: `StreamsGroupHeartbeat`, `StreamsGroupDescribe`, `StreamsGroupTopologyDescriptionUpdate`, `UnregisterController`
   * `TxnOffsetCommitRequest::generation_id` is renamed to `generation_id_or_member_epoch`
   * New `ResponseError` variants: `GroupDeletionFailed`, `StreamsTopologyDescriptionUpdateFailed`, `ControllerIdNotRegistered`
 
 ### Fixes
 
-* Prevent OOM from an untrusted `record_count` in `RecordBatchDecoder`
-* Reject impossible array lengths before allocation
-* Bound string and byte decoder pre-allocations
+* Bound allocations from untrusted length and counts (#156, #200, #210, #217, #227)
 
 ### Features
 
-* Use `crc-fast` 1.10.0 for hardware-accelerated record batch CRC32C checksums
-* Support Kafka 4.4.0 protocol messages, including Streams group APIs and `UnregisterController`
-
-### Dependency updates
-
-* Replace the direct `crc` and `crc32c` dependencies with `crc-fast` 1.10.0
+* Use `crc-fast` 1.10.0 for hardware-accelerated record batch CRC32C checksums (#155)
 
 ## 0.18.0
 
