@@ -10,6 +10,12 @@
   * `TxnOffsetCommitRequest::generation_id` is renamed to `generation_id_or_member_epoch`
   * New `ResponseError` variants: `GroupDeletionFailed`, `StreamsTopologyDescriptionUpdateFailed`, `ControllerIdNotRegistered`
 
+### Fixes
+
+* Prevent OOM from an untrusted `record_count` in `RecordBatchDecoder`
+* Reject impossible array lengths before allocation
+* Bound string and byte decoder pre-allocations
+
 ### Features
 
 * Use `crc-fast` 1.10.0 for hardware-accelerated record batch CRC32C checksums
