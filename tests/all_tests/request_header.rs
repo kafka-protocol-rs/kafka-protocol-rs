@@ -14,3 +14,14 @@ fn request_header() {
     assert_eq!(res.request_api_version, 3);
     assert_eq!(res.client_id.unwrap().to_string(), "adminclient-1");
 }
+
+#[test]
+fn request_header_shorter_than_key_and_version_is_an_error() {
+    for len in 0..4 {
+        let mut bytes = Bytes::from(vec![0x00, 0x12, 0x00, 0x03][..len].to_vec());
+        assert!(
+            decode_request_header_from_buffer(&mut bytes).is_err(),
+            "{len} bytes"
+        );
+    }
+}
