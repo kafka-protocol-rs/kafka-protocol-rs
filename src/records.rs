@@ -863,11 +863,17 @@ impl Record {
 
         // Timestamp delta
         let timestamp_delta: i64 = types::VarLong.decode(buf)?;
-        let timestamp = batch_decode_info.min_timestamp + timestamp_delta;
+        let timestamp = batch_decode_info
+            .min_timestamp
+            .checked_add(timestamp_delta)
+            .ok_or_else(|| anyhow!("Record timestamp delta {timestamp_delta} overflows"))?;
 
         // Offset delta
         let offset_delta: i32 = types::VarInt.decode(buf)?;
-        let offset = batch_decode_info.min_offset + offset_delta as i64;
+        let offset = batch_decode_info
+            .min_offset
+            .checked_add(offset_delta.into())
+            .ok_or_else(|| anyhow!("Record offset delta {offset_delta} overflows"))?;
         let sequence = batch_decode_info.base_sequence.wrapping_add(offset_delta);
 
         // Key
@@ -995,6 +1001,34 @@ mod tests {
         let expected_crc = crc32c(&batch[content_start..]);
 
         assert_eq!(expected_crc, supplied_crc);
+    }
+
+    // A batch whose base offset or first timestamp is set so that a record's delta
+    // overflows it, with the CRC recomputed so that decoding reaches the records.
+    fn batch_with_base(field_start: usize, base: i64) -> Bytes {
+        let mut batch = BytesMut::from(&make_batch(2)[..]);
+        batch[field_start..field_start + 8].copy_from_slice(&base.to_be_bytes());
+        let crc_start = MAGIC_BYTE_OFFSET + 1;
+        let content_start = crc_start + std::mem::size_of::<u32>();
+        let crc = crc32c(&batch[content_start..]);
+        batch[crc_start..content_start].copy_from_slice(&crc.to_be_bytes());
+        batch.freeze()
+    }
+
+    #[test]
+    fn record_delta_that_overflows_its_base_is_an_error() {
+        const BASE_OFFSET: usize = 0;
+        const FIRST_TIMESTAMP: usize = 27;
+        for field_start in [BASE_OFFSET, FIRST_TIMESTAMP] {
+            let mut batch = batch_with_base(field_start, i64::MAX);
+            assert!(
+                RecordBatchDecoder::decode(&mut batch)
+                    .unwrap_err()
+                    .to_string()
+                    .contains("overflows"),
+                "field at {field_start}"
+            );
+        }
     }
 
     #[test]
